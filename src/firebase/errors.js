@@ -1,0 +1,21 @@
+const MESSAGES = {
+  'auth/invalid-credential': 'Email or password is incorrect.',
+  'auth/wrong-password': 'Email or password is incorrect.',
+  'auth/user-not-found': 'Email or password is incorrect.',
+  'auth/email-already-in-use': 'We could not create that account. Try signing in, or reset your password.',
+  'auth/invalid-email': 'Enter a valid email address.',
+  'auth/weak-password': 'Choose a stronger password.',
+  'auth/password-does-not-meet-requirements': 'That password does not meet the requirements. Try a longer, more varied one.',
+  'auth/user-disabled': 'This account has been disabled.',
+  'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
+  'auth/network-request-failed': 'Network problem. Check your connection and try again.',
+  'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
+  'auth/cancelled-popup-request': 'Google sign-in was cancelled.',
+  'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
+  'auth/account-exists-with-different-credential': 'This email uses another sign-in method. Sign in that way instead.',
+  'auth/unauthorized-domain': 'Sign-in is not enabled for this web address yet.',
+  'auth/operation-not-allowed': 'This sign-in method is not enabled.',
+  'auth/requires-recent-login': 'Please sign out, sign in again, then retry.',
+  'auth/user-token-expired': 'Your session expired. Please sign in again.',
+};
+export const authMessage = (e) => MESSAGES[e?.code] || 'Something went wrong. Please try again.';
