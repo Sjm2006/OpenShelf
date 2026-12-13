@@ -9,6 +9,7 @@ import { PROVIDER, authorLine, bookPath, readPath, truncate, yearText, SHORT_LEV
 import { palette, shortTitle, spineAuthor, wrapLines } from '../utils/spine.js';
 import { cursorBus } from '../utils/cursorBus.js';
 import AvailabilityBadge from './AvailabilityBadge.jsx';
+import ProviderLink from './ProviderLink.jsx';
 import Logo from './Logo.jsx';
 
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
@@ -560,7 +561,7 @@ export default function ShelfHero({ books, chrome, notice, onOpenChange }) {
                   {hasRead ? (
                     <Link to={readPath(db)} className="btn btn-tonal btn-lg">{readLabel}</Link>
                   ) : (
-                    <a className="btn btn-tonal btn-lg" href={db.sourceUrl} target="_blank" rel="noopener noreferrer">Open at {db.availability?.provider || prov}</a>
+                    <ProviderLink book={db} className="btn btn-tonal btn-lg" href={db.sourceUrl}>Open at {db.availability?.provider || prov}</ProviderLink>
                   )}
                   <button
                     type="button"

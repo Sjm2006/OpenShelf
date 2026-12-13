@@ -26,8 +26,8 @@ export default function VerifyEmail() {
     return () => window.removeEventListener('focus', onFocus);
   }, [pendingUser, checkVerification]);
 
-  if (user) return <Navigate to={state?.from?.pathname || '/home'} replace />;
-  if (!pendingUser) return <Navigate to="/signin" replace />;
+  if (user) return <Navigate to={state?.from ? `${state.from.pathname}${state.from.search || ''}` : '/home'} replace />;
+  if (!pendingUser) return <Navigate to="/signin" replace state={state?.from && { from: state.from }} />;
 
   const run = async (action, done) => {
     setBusy(true);

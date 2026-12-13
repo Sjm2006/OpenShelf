@@ -38,7 +38,9 @@ export default function App() {
         <LibraryProvider>
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/read/:source/:key" element={<Suspense fallback={<p className="lbl p-10 text-cobalt">Opening reader…</p>}><Reader /></Suspense>} />
+            <Route element={<ProtectedRoute message="Please sign in to start reading." />}>
+              <Route path="/read/:source/:key" element={<Suspense fallback={<p className="lbl p-10 text-cobalt">Opening reader…</p>}><Reader /></Suspense>} />
+            </Route>
             <Route element={<Layout />}>
               <Route path="/signin" element={<AuthPage mode="signin" />} />
               <Route path="/signup" element={<AuthPage mode="signup" />} />

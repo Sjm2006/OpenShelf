@@ -22,6 +22,12 @@ The toggle (sun/moon) sits in the top bar on every page, with an expanding-circl
 ## Pages and routes
 `/` landing shelf · `/signin` · `/signup` · `/home` dashboard (signed in) · `/explore` · `/categories` · `/book/:source/:key` · `/read/:source/:key` · `/library` · `/history` · `/profile` (signed in) · `/about` · anything else is a 404 page.
 
+## Public and protected routes
+- **Public:** `/`, `/explore`, `/categories`, `/book/:source/:key`, `/about`, `/signin`, `/signup`, `/verify-email`, `/forgot-password`.
+- **Verified account required:** `/read/:source/:key`, `/home`, `/library`, `/history`, `/profile`. Per-book provider links ask visitors to sign in first.
+
+A blocked visit remembers its destination and returns there after sign-in (and verification). This is interface protection only: a static site cannot stop anyone opening a provider's public book or PDF URL directly.
+
 ## How availability and reading work
 Every book carries an honest label: **Free full text**, **Preview only**, **Borrow only** or **No free online edition**.
 - **Project Gutenberg**: PDF if offered, plain-text reader (paged, with progress and bookmarks), formatted HTML edition.

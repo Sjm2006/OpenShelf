@@ -6,6 +6,7 @@ import { useLibrary } from '../context/LibraryContext.jsx';
 import { useRequireAuth } from '../hooks/useRequireAuth.js';
 import { authorLine, readPath, yearText, PROVIDER } from '../api/normalize.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import ProviderLink from '../components/ProviderLink.jsx';
 import BookCover from '../components/BookCover.jsx';
 import Tilt from '../components/Tilt.jsx';
 import AvailabilityBadge from '../components/AvailabilityBadge.jsx';
@@ -52,7 +53,7 @@ export default function BookDetails() {
           <p className="m-0 max-w-[60ch] text-[14px] text-muted">{book.availability?.note}</p>
           <div className="flex flex-wrap gap-2">
             {canRead && <Link to={readPath(book)} className="btn btn-primary btn-lg"><BookOpen size={14} /> {level === 'full' ? (progress ? 'Continue reading' : 'Read book') : 'Read preview'}</Link>}
-            {!canRead && <a className="btn btn-tonal btn-lg" href={book.sourceUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} /> Open at {book.availability?.provider || PROVIDER[book.source]}</a>}
+            {!canRead && <ProviderLink book={book} className="btn btn-tonal btn-lg" href={book.sourceUrl}><ExternalLink size={14} /> Open at {book.availability?.provider || PROVIDER[book.source]}</ProviderLink>}
             <button type="button" className="btn btn-lg" aria-pressed={saved} onClick={need(() => lib.toggleSaved(book))}>{saved ? 'In my library' : 'Add to my library'}</button>
             <button type="button" className="btn btn-lg" aria-pressed={fav} onClick={need(() => lib.toggleFavourite(book))}><Heart size={14} fill={fav ? 'var(--vermilion)' : 'none'} /> {fav ? 'Favourited' : 'Favourite'}</button>
           </div>
@@ -64,7 +65,7 @@ export default function BookDetails() {
           </section>
           {book.subjects?.length > 0 && <div className="flex flex-wrap gap-2" aria-label="Subjects">{book.subjects.slice(0, 8).map((s) => <span key={s} className="tag">{s}</span>)}</div>}
           <div className="flex flex-wrap gap-2 border-t border-ink/15 pt-4">
-            {(book.links || []).map((l) => <a key={l.url} href={l.url} className="lbl underline" target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+            {(book.links || []).map((l) => <ProviderLink key={l.url} book={book} href={l.url} className="lbl underline">{l.label}</ProviderLink>)}
           </div>
         </div>
       </div>

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth, validateSignIn } from '../context/AuthContext.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 
 export default function ForgotPassword() {
   usePageTitle('Reset password');
   const { resetPassword } = useAuth();
+  const { state } = useLocation();
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -30,7 +31,7 @@ export default function ForgotPassword() {
         </div>
         {msg && <p className={`note m-0 ${msg.error ? 'note-error' : 'note-info'}`} role={msg.error ? 'alert' : 'status'}>{msg.text}</p>}
         <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{busy ? 'Sending…' : 'Send reset link'}</button>
-        <Link to="/signin" className="text-center underline">Back to sign in</Link>
+        <Link to="/signin" state={state} className="text-center underline">Back to sign in</Link>
       </form>
     </div>
   );

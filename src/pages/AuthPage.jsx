@@ -106,7 +106,7 @@ export default function AuthPage({ mode }) {
           <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy} data-loading={busy || undefined}>
             {busy ? 'Please wait…' : signup ? 'Create my account' : 'Sign in'} {!busy && <ArrowRight size={15} />}
           </button>
-          {!signup && <Link to="/forgot-password" className="text-center text-[14px] underline">Forgot your password?</Link>}
+          {!signup && <Link to="/forgot-password" state={loc.state} className="text-center text-[14px] underline">Forgot your password?</Link>}
           <button type="button" className="btn btn-lg btn-block" disabled={busy} onClick={() => run(signInWithGoogle)}>Continue with Google</button>
           <p className="m-0 text-center text-[14px] text-muted">
             {signup ? 'Already a member? ' : 'New to OpenShelf? '}
