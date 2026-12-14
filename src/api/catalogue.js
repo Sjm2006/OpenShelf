@@ -35,21 +35,21 @@ const sourceName = (id) => SOURCES.find((s) => s.id === id)?.label || id;
  * Returns { books, errors: [{source, error}], hasMore, usedFallback }.
  * One failing catalogue never blanks the others.
  */
-export async function searchCatalogue({ q = '', mode = 'all', category = '', source = 'all', freeOnly = false, page = 1, limit = 20, signal } = {}) {
+export async function searchCatalogue({ q = '', mode = 'all', category = '', source = 'all', freeOnly = false, page = 1, limit = 20, avail = 'all', year = '', lang = 'en', signal } = {}) {
   const text = q.trim().slice(0, 120);
   const cat = categoryById(category);
   const want = (id) => source === 'all' || source === id;
   const jobs = [];
 
   if (want('ol')) {
-    jobs.push(['ol', searchOpenLibrary({ q: text, mode, subject: cat?.ol || '', page, limit, freeOnly, signal })]);
+    jobs.push(['ol', searchOpenLibrary({ q: text, mode, subject: cat?.ol || '', page, limit, freeOnly, lang, signal })]);
   }
   if (want('gb')) {
-    jobs.push(['gb', searchGoogleBooks({ q: text, mode, subject: cat?.gb || '', page, limit, freeOnly, signal })]);
+    jobs.push(['gb', searchGoogleBooks({ q: text, mode, subject: cat?.gb || '', page, limit, freeOnly, lang, preview: avail === 'preview', signal })]);
   }
   // Gutendex needs a text query or a topic; skip it when the category has no PG equivalent and no text.
   if (want('pg') && (text || cat?.gut)) {
-    jobs.push(['pg', searchGutendex({ q: text, mode, topic: cat?.gut || '', page, signal })]);
+    jobs.push(['pg', searchGutendex({ q: text, mode, topic: cat?.gut || '', page, lang, signal })]);
   }
 
   const settled = await Promise.allSettled(jobs.map(([, p]) => p));
@@ -71,9 +71,11 @@ export async function searchCatalogue({ q = '', mode = 'all', category = '', sou
   let books = mergeLists(lists);
   if (freeOnly) books = books.filter((b) => b.availability.level === 'full');
 
+  const matches = (b) => (avail === 'all' || b.availability.level === avail) && (!year || b.year >= Number(year));
+  books = books.filter(matches);
   let usedFallback = false;
   if (!books.length && errors.length === jobs.length && jobs.length > 0) {
-    books = searchSamples({ q: text, mode, category: cat?.label || '' });
+    books = searchSamples({ q: text, mode, category: cat?.label || '' }).filter(matches);
     usedFallback = true;
     hasMore = false;
   }

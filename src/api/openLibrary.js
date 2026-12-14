@@ -64,7 +64,7 @@ export function normalizeOlDoc(doc) {
  * Search Open Library.
  * mode: 'all' | 'title' | 'author'; subject filters by subject; freeOnly keeps ebook_access=public.
  */
-export function searchOpenLibrary({ q = '', mode = 'all', subject = '', page = 1, limit = 20, freeOnly = false, rawQuery = '', signal } = {}) {
+export function searchOpenLibrary({ q = '', mode = 'all', subject = '', page = 1, limit = 20, freeOnly = false, rawQuery = '', lang = 'en', signal } = {}) {
   const p = new URLSearchParams();
   const text = q.trim();
   if (rawQuery) p.set('q', rawQuery);
@@ -74,6 +74,8 @@ export function searchOpenLibrary({ q = '', mode = 'all', subject = '', page = 1
   if (subject && !rawQuery) p.set('subject', subject);
   if (freeOnly) p.set('has_fulltext', 'true');
   if (!p.toString()) p.set('q', 'subject:books');
+  const code = { hi: 'hin', bn: 'ben', fr: 'fre', de: 'ger', es: 'spa' }[lang];
+  if (code) p.set('q', `${p.get('q') || ''} language:${code}`.trim());
   p.set('fields', FIELDS);
   p.set('limit', String(limit));
   p.set('page', String(page));

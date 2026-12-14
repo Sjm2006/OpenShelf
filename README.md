@@ -22,6 +22,9 @@ The toggle (sun/moon) sits in the top bar on every page, with an expanding-circl
 ## Pages and routes
 `/` landing shelf · `/signin` · `/signup` · `/home` dashboard (signed in) · `/explore` · `/categories` · `/book/:source/:key` · `/read/:source/:key` · `/library` · `/history` · `/profile` (signed in) · `/about` · anything else is a 404 page.
 
+## Discovery filters and sources
+Explore filters by category, author (search mode), catalogue, availability, language and earliest publication year. Year and most availability filtering apply to each fetched page, so use Load more; Gutenberg records often have no year. Standard Ebooks is not integrated: its full catalogue feeds require membership.
+
 ## Public and protected routes
 - **Public:** `/`, `/explore`, `/categories`, `/book/:source/:key`, `/about`, `/signin`, `/signup`, `/verify-email`, `/forgot-password`.
 - **Verified account required:** `/read/:source/:key`, `/home`, `/library`, `/history`, `/profile`. Per-book provider links ask visitors to sign in first.

@@ -76,13 +76,13 @@ export function normalizeGutendexBook(b) {
  * Search Gutendex. `search` matches title and author, `topic` matches subjects and bookshelves.
  * sort: 'popular' (default) | 'descending' (newest additions first).
  */
-export function searchGutendex({ q = '', mode = 'all', topic = '', page = 1, sort = 'popular', signal } = {}) {
+export function searchGutendex({ q = '', mode = 'all', topic = '', page = 1, sort = 'popular', lang = 'en', signal } = {}) {
   const p = new URLSearchParams();
   const text = q.trim();
   if (text) p.set('search', text);
   if (topic) p.set('topic', topic);
   if (sort === 'descending') p.set('sort', 'descending');
-  p.set('languages', 'en');
+  p.set('languages', lang);
   p.set('page', String(page));
   const url = `${BASE}?${p}`;
   return cached(`pg:${url}`, 1000 * 60 * 60, async () => {

@@ -90,7 +90,7 @@ const withKey = (p) => {
  * Search Google Books. mode: all | title | author; subject adds subject:"x".
  * startIndex paging; freeOnly uses filter=free-ebooks.
  */
-export function searchGoogleBooks({ q = '', mode = 'all', subject = '', page = 1, limit = 20, freeOnly = false, rawQuery = '', signal } = {}) {
+export function searchGoogleBooks({ q = '', mode = 'all', subject = '', page = 1, limit = 20, freeOnly = false, rawQuery = '', lang = 'en', preview = false, signal } = {}) {
   const parts = [];
   const text = q.trim();
   if (rawQuery) parts.push(rawQuery);
@@ -104,9 +104,10 @@ export function searchGoogleBooks({ q = '', mode = 'all', subject = '', page = 1
     maxResults: String(Math.min(limit, 40)),
     printType: 'books',
     orderBy: 'relevance',
-    langRestrict: 'en',
+    langRestrict: lang,
   });
   if (freeOnly) p.set('filter', 'free-ebooks');
+  else if (preview) p.set('filter', 'partial');
   withKey(p);
   const url = `${BASE}?${p.toString().replace(/%2B/g, '+')}`;
   return cached(`gb:${url.replace(/key=[^&]+/, 'key=*')}`, 1000 * 60 * 30, async () => {

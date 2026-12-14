@@ -40,6 +40,10 @@ export default function Explore() {
   const source = params.get('source') || 'all';
   const freeOnly = params.has('free') ? params.get('free') === '1' : prefs.freeOnly;
 
+  const avail = params.get('avail') || (freeOnly ? 'full' : 'all');
+  const year = params.get('year') || '';
+  const lang = params.get('lang') || 'en';
+  const setAvail = (v) => patch({ avail: v, free: v === 'full' ? '1' : '0' });
   const [input, setInput] = useState(q);
   const debounced = useDebounce(input, 450);
   useEffect(() => { setInput(q); }, [q]);
@@ -59,7 +63,7 @@ export default function Explore() {
 
   const trimmed = q.trim();
   const tooShort = trimmed.length === 1;
-  const active = !tooShort && (trimmed.length >= 2 || !!category);
+  const active = !tooShort && (trimmed.length >= 2 || !!category) || avail !== 'all';
 
   const [st, setSt] = useState({ books: [], page: 1, hasMore: false, loading: false, more: false, errors: [], fallback: false, done: false });
   const reqId = useRef(0);
@@ -69,7 +73,7 @@ export default function Explore() {
     setSt((s) => ({ ...s, loading: !append, more: append, errors: append ? s.errors : [] }));
     const ctrl = new AbortController();
     try {
-      const r = await searchCatalogue({ q: trimmed, mode, category, source, freeOnly, page, signal: ctrl.signal });
+      const r = await searchCatalogue({ q: trimmed, mode, category, source, freeOnly: avail === 'full', avail, year, lang, page, signal: ctrl.signal });
       if (id !== reqId.current) return;
       setSt((s) => {
         let books = r.books;
@@ -83,7 +87,7 @@ export default function Explore() {
       if (id !== reqId.current || isAbort(e)) return;
       setSt((s) => ({ ...s, loading: false, more: false, errors: [{ source: 'ol', error: e }], done: true }));
     }
-  }, [trimmed, mode, category, source, freeOnly]);
+  }, [trimmed, mode, category, source, avail, year, lang]);
 
   useEffect(() => {
     if (!active) { reqId.current += 1; setSt((s) => ({ ...s, books: [], done: false, loading: false })); return; }
@@ -123,10 +127,14 @@ export default function Explore() {
         </select>
       </form>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <label className="flex cursor-pointer items-center gap-2 text-[14px]">
-          <input type="checkbox" checked={freeOnly} onChange={(e) => patch({ free: e.target.checked ? '1' : '0' })} className="h-4 w-4 accent-[#1F3FB0]" />
-          Free full text only
-        </label>
+        <button type="button" className={`btn btn-sm ${avail === 'full' ? 'btn-primary' : ''}`} aria-pressed={avail === 'full'} onClick={() => setAvail(avail === 'full' ? 'all' : 'full')}>Full books available free</button>
+        <select aria-label="Availability" className="field !w-auto" value={avail} onChange={(e) => setAvail(e.target.value)}>
+          {[['all', 'Any availability'], ['full', 'Free to read'], ['preview', 'Preview'], ['borrow', 'Borrow'], ['none', 'Unavailable']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+        <select aria-label="Language" className="field !w-auto" value={lang} onChange={(e) => patch({ lang: e.target.value })}>
+          {[['en', 'English'], ['hi', 'Hindi'], ['bn', 'Bengali'], ['fr', 'French'], ['de', 'German'], ['es', 'Spanish']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+        <input type="number" aria-label="Published in or after year" placeholder="From year" className="field !w-[130px]" value={year} onChange={(e) => patch({ year: e.target.value })} />
         {(trimmed || category || source !== 'all') && <button type="button" className="btn btn-ghost btn-sm" onClick={clear}>Clear all filters</button>}
       </div>
       {tooShort && <p id="q-hint" className="err" role="status">Type at least 2 characters to search.</p>}

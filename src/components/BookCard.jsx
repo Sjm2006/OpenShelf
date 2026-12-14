@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Bookmark, BookmarkCheck, Heart } from 'lucide-react';
 import BookCover from './BookCover.jsx';
+import ProviderLink from './ProviderLink.jsx';
 import AvailabilityBadge from './AvailabilityBadge.jsx';
-import { authorLine, bookPath, yearText } from '../api/normalize.js';
+import { authorLine, bookPath, readPath, yearText } from '../api/normalize.js';
 import { useLibrary } from '../context/LibraryContext.jsx';
 import { useRequireAuth } from '../hooks/useRequireAuth.js';
 
@@ -11,6 +12,9 @@ export default function BookCard({ book, progress }) {
   const need = useRequireAuth('Sign in to save books to your library.');
   const saved = lib.isSaved(book.id);
   const fav = lib.isFavourite(book.id);
+
+  const level = book.availability?.level;
+  const canOpen = Boolean(book.readOptions?.length);
 
   return (
     <article className="book-card">
@@ -32,6 +36,9 @@ export default function BookCard({ book, progress }) {
             </button>
           </span>
         </div>
+        {level === 'full' && canOpen && <Link to={readPath(book)} className="btn btn-primary btn-sm">Read Now</Link>}
+        {level === 'preview' && <Link to={canOpen ? readPath(book) : bookPath(book)} className="btn btn-sm">Preview</Link>}
+        {level === 'borrow' && <ProviderLink book={book} href={book.sourceUrl} className="btn btn-sm">Borrow</ProviderLink>}
         {progress?.percent != null && (
           <div className="book-progress" role="img" aria-label={`${progress.percent}% read`}>
             <div className="bar"><div style={{ width: `${progress.percent}%` }} /></div>

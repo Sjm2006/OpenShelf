@@ -1,3 +1,4 @@
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, ExternalLink, Maximize2, Minimize2, Minus, Plus, X } from 'lucide-react';
@@ -78,7 +79,7 @@ function PdfView({ url, book, lib, startPage, zoom, setZoom, onFail, onMeta, pag
   );
 }
 
-function TextView({ url, book, lib, startPage, onFail, pageState, onMeta }) {
+function TextView({ zoom, url, book, lib, startPage, onFail, pageState, onMeta }) {
   const [page, setPage] = pageState;
   const [pages, setPages] = useState(null);
   useEffect(() => {
@@ -111,7 +112,7 @@ function TextView({ url, book, lib, startPage, onFail, pageState, onMeta }) {
   return (
     <div className="reader-stage" tabIndex={0}>
       {!pages ? <p className="lbl muted" role="status">Loading text…</p> : (
-        <article className="prose-page h-fit w-full max-w-[680px] bg-sheet p-6 text-[19px] md:p-12" style={{ boxShadow: '0 24px 50px -28px rgba(20,16,10,.5)' }}>{pages[page - 1]}</article>
+        <article className="prose-page h-fit w-full max-w-[680px] bg-sheet p-6 md:p-12" style={{ fontSize: `${(19 * zoom) / 100}px`, boxShadow: '0 24px 50px -28px rgba(20,16,10,.5)' }}>{pages[page - 1]}</article>
       )}
     </div>
   );
@@ -209,6 +210,7 @@ export default function Reader() {
             <button type="button" className="tool-btn" aria-pressed={isMarked} aria-label={isMarked ? `Remove bookmark on page ${page}` : `Bookmark page ${page}`} onClick={() => lib.toggleBookmark(book, page)}>{isMarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}</button>
           )}
           <button type="button" className="tool-btn" onClick={toggleFs} aria-label={fs ? 'Exit full screen' : 'Full screen'}>{fs ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
+          <ThemeToggle />
           <a className="btn btn-sm" href={original} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Original source</a>
         </Toolbar>
       </header>
@@ -229,7 +231,7 @@ export default function Reader() {
       ) : opt.kind === 'pdf' ? (
         <PdfView key={opt.url} url={opt.url} book={book} lib={lib} startPage={saved?.mode === 'pdf' ? saved.page : 1} zoom={zoom} setZoom={setZoom} onFail={fail(opt.url)} onMeta={setTotal} pageState={pageState} />
       ) : opt.kind === 'text' ? (
-        <TextView key={opt.url} url={opt.url} book={book} lib={lib} startPage={saved?.mode === 'text' ? saved.page : 1} onFail={fail(opt.url)} onMeta={setTotal} pageState={pageState} />
+        <TextView zoom={zoom} key={opt.url} url={opt.url} book={book} lib={lib} startPage={saved?.mode === 'text' ? saved.page : 1} onFail={fail(opt.url)} onMeta={setTotal} pageState={pageState} />
       ) : (
         <FrameView key={opt.url} opt={opt} onFail={fail(opt.url)} />
       )}

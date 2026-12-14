@@ -147,10 +147,10 @@ export const authorLine = (book, max = 2) => {
 };
 
 export const AVAILABILITY = {
-  full: (provider, note) => ({ level: 'full', label: 'Free full text', provider, note }),
-  preview: (provider, note) => ({ level: 'preview', label: 'Preview only', provider, note }),
-  borrow: (provider, note) => ({ level: 'borrow', label: 'Borrow only', provider, note }),
-  none: (provider, note) => ({ level: 'none', label: 'No free online edition', provider, note }),
+  full: (provider, note) => ({ level: 'full', label: 'Free to read', provider, note }),
+  preview: (provider, note) => ({ level: 'preview', label: 'Preview', provider, note }),
+  borrow: (provider, note) => ({ level: 'borrow', label: 'Borrow', provider, note }),
+  none: (provider, note) => ({ level: 'none', label: 'Unavailable', provider, note }),
 };
 
-export const SHORT_LEVEL = { full: 'Free', preview: 'Preview', borrow: 'Borrow', none: 'Info' };
+export const SHORT_LEVEL = { full: 'Free', preview: 'Preview', borrow: 'Borrow', none: 'Unavailable' };
