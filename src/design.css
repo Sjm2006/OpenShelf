@@ -445,3 +445,75 @@ main#main { background:
   .foot > span:last-child { display: flex; flex-wrap: nowrap; gap: 14px !important; white-space: nowrap; }
   .arrow { width: 44px; height: 44px; }
 }
+
+/* =====================================================================
+   Footer: always a dark surface, so it carries its own fixed text tokens.
+   (--paper / --ink swap with the theme and must not be used for text here.)
+   ===================================================================== */
+.site-footer {
+  --f-head: #F3EFE6;
+  --f-text: rgba(243, 239, 230, .82);
+  --f-muted: rgba(243, 239, 230, .68);
+  --f-label: var(--gold-hi);
+  --f-line: rgba(243, 239, 230, .16);
+  --f-hover: #FFFFFF;
+  color: var(--f-text);
+}
+.site-footer .f-brand { color: var(--f-head); }
+.site-footer .f-about { color: var(--f-text); }
+.site-footer .f-legal { color: var(--f-muted); }
+.site-footer .f-bar { border-color: var(--f-line); }
+.site-footer .col h3 { color: var(--f-label); }
+.site-footer .col a { color: var(--f-text); transition: color .2s var(--ease); }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--f-hover); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 2px; }
+
+/* =====================================================================
+   About page
+   ===================================================================== */
+.about-sec { margin-top: 72px; }
+.about-head { margin-bottom: 28px; }
+.about-head .page-kicker { margin-bottom: 14px; }
+.about-card { padding: 22px 24px; }
+.about-card .panel-title { margin-bottom: 8px; }
+.about-chip {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--chip-bg); color: var(--ink);
+  font: 500 14.5px/1 var(--sans); text-decoration: none;
+  transition: transform .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.about-chip:hover { transform: translateY(-2px); border-color: var(--gold); background: var(--surface-a); }
+.about-chip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.about-steps > li { display: flex; gap: 18px; align-items: flex-start; padding-top: 20px; border-top: 1px solid var(--line); }
+.about-num { flex: none; width: 34px; font: 600 13px/1.9 var(--sans); letter-spacing: .08em; color: var(--gold); }
+.about-close { margin-top: 80px; padding: 40px 36px; }
+@media (max-width: 767px) { .about-sec { margin-top: 52px; } .about-close { margin-top: 56px; padding: 28px 22px; } }
+
+/* =====================================================================
+   Reading space (profile)
+   ===================================================================== */
+.rs { grid-column: 1 / -1; padding: 28px; }
+.rs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-bottom: 20px; }
+.rs-head .panel-title { margin: 0; font-size: 26px; }
+.rs-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .rs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .rs-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.rs-tile {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; border-radius: var(--r-lg); text-decoration: none; color: inherit;
+  border: 1px solid var(--line); background: var(--chip-bg);
+  transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.rs-tile:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--sh-1); }
+.rs-tile:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.rs-tile b { font: 380 34px/1.05 var(--serif); letter-spacing: -.02em; }
+.rs-tile span { font: 600 13px/1.3 var(--sans); color: var(--muted); }
+.rs-now { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.rs-now h3 { margin: 0 0 14px; font: 600 13px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 0; }
+.rs-row + .rs-row { border-top: 1px solid var(--line); }
+.rs-row .rs-title { flex: 1 1 220px; min-width: 0; }
+.rs-row .rs-title a { font: 400 19px/1.25 var(--serif); text-decoration: none; }
+.rs-row .rs-title a:hover { text-decoration: underline; }
+.rs-bar { flex: 0 1 160px; width: 160px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.rs-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--gold)); }
+@media (max-width: 767px) { .rs { padding: 20px; } .rs-bar { flex-basis: 100%; width: 100%; } }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext.jsx';
 import { bookPath, readPath } from '../api/normalize.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
@@ -10,14 +10,16 @@ import { EmptyState } from '../components/States.jsx';
 export default function Library() {
   usePageTitle('My library');
   const lib = useLibrary();
-  const [tab, setTab] = useState('saved');
+  const [params] = useSearchParams();
+  const initial = params.get('tab');
+  const [tab, setTab] = useState(['saved', 'favourites', 'reading', 'bookmarks'].includes(initial) ? initial : 'saved');
   const progressById = Object.fromEntries(lib.continueReading.map((p) => [p.book.id, p]));
   const tabs = [['saved', 'Saved', lib.saved.length], ['favourites', 'Favourites', lib.favourites.length], ['reading', 'Continue reading', lib.continueReading.length], ['bookmarks', 'Bookmarks', lib.allBookmarks.length]];
   const list = tab === 'saved' ? lib.saved : lib.favourites;
   const toggle = tab === 'saved' ? lib.toggleSaved : lib.toggleFavourite;
   return (
     <div className="page">
-      <PageHeader kicker="Stored in this browser" title="My library" />
+      <PageHeader kicker="Your personal shelf" title="My library" />
       <div className="seg mt-8" role="tablist" aria-label="Library sections">
         {tabs.map(([id, label, n]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{label} ({n})</button>)}
       </div>

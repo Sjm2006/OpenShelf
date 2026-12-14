@@ -95,3 +95,9 @@ src/context/     AuthContext, LibraryContext (per-account storage)
 src/pages/       the 13 pages
 src/data/        bundled public-domain fallback catalogue
 ```
+
+## Recent interface refinements
+- **About** is now a customer-facing product page (purpose, subjects, reading experience, vision). Technical and source details were removed from it.
+- **Footer** uses fixed light-on-dark text tokens (`--f-*` in `src/design.css`), so it stays readable in both themes.
+- **Profile** shows "Your Reading Space" (`src/components/ReadingSpace.jsx`) instead of the data tools. Export, clear-cache and reset controls still exist in the data layer and appear only in development builds (`npm run dev`).
+- `/library?tab=saved|favourites|reading|bookmarks` opens a specific Library tab.

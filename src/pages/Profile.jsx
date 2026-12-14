@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import { clearApiCache } from '../api/cache.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import PageHeader from '../components/PageHeader.jsx';
+import ReadingSpace from '../components/ReadingSpace.jsx';
 
 function Card({ title, children }) { return <section className="panel"><h2 className="panel-title">{title}</h2>{children}</section>; }
 
@@ -26,7 +27,7 @@ export default function Profile() {
     const a = document.createElement('a'); a.href = url; a.download = 'openshelf-data.json'; a.click(); URL.revokeObjectURL(url);
   };
   const remove = async () => {
-    if (!window.confirm('Permanently delete your OpenShelf account and its reading data in this browser?')) return;
+    if (!window.confirm('Permanently delete your OpenShelf account and its reading data?')) return;
     if (user.hasPassword && !delPw) { say('del', 'Enter your password to confirm deletion.'); return; }
     const r = await deleteAccount(delPw);
     if (r.ok) nav('/'); else say('del', r.error);
@@ -37,6 +38,7 @@ export default function Profile() {
         <p className="m-0 text-[15px] text-muted">Member since {new Date(user.createdAt).toLocaleDateString()}, with {lib.saved.length} saved, {lib.favourites.length} favourite and {lib.history.length} read.</p>
       </PageHeader>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <ReadingSpace />
         <Card title="Name">
           <form onSubmit={async (e) => { e.preventDefault(); const r = await updateName(name); say('name', r.ok ? 'Saved.' : r.error); }} className="flex flex-col gap-3">
             <label htmlFor="pn" className="sr-only">Full name</label><input id="pn" className="field" value={name} onChange={(e) => setName(e.target.value)} />
@@ -65,15 +67,17 @@ export default function Profile() {
             </label>
           </div>
         </Card>
-        <Card title="Your data">
-          <p className="mt-0 text-[14px] text-muted">Everything lives in this browser’s LocalStorage, separate for each account. It does not sync between devices.</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={exportData}>Export as JSON</button>
-            <button type="button" className="btn" onClick={() => { clearApiCache(); say('data', 'Cached search results cleared.'); }}>Clear cached results</button>
-            <button type="button" className="btn btn-danger" onClick={() => window.confirm('Delete all saved books, history, progress and bookmarks?') && (lib.resetAll(), say('data', 'Library data reset.'))}>Reset library</button>
-          </div>
-          {msg.data && <p className="mb-0 mt-3 text-[13px]" role="status">{msg.data}</p>}
-        </Card>
+        {import.meta.env.DEV && (
+          /* Maintenance tools: development builds only, never shown to readers. */
+          <Card title="Maintenance (dev only)">
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={exportData}>Export data</button>
+              <button type="button" className="btn" onClick={() => { clearApiCache(); say('data', 'Cached results cleared.'); }}>Clear cache</button>
+              <button type="button" className="btn btn-danger" onClick={() => window.confirm('Delete all saved books, history, progress and bookmarks?') && (lib.resetAll(), say('data', 'Library data reset.'))}>Reset library</button>
+            </div>
+            {msg.data && <p className="mb-0 mt-3 text-[13px]" role="status">{msg.data}</p>}
+          </Card>
+        )}
       </div>
       <div className="mt-10 flex flex-wrap gap-2">
         <button type="button" className="btn btn-lg" onClick={() => { nav('/'); signOut(); }}>Sign out</button>

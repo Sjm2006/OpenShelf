@@ -57,9 +57,9 @@ export default function AuthPage({ mode }) {
         <div style={{ position: 'relative', zIndex: 1 }}>
           <Reveal><span className="kick lbl">{signup ? 'Create a reader account' : 'Welcome back'}</span></Reveal>
           <div className="mt-6"><Reveal><h1>{signup ? 'Start your shelf.' : 'Pick up where you left off.'}</h1></Reveal></div>
-          <Reveal delay={0.12}><p className="lead">{signup ? 'Save books, keep your place in anything you read, and build a reading history. Your reading data stays in this browser.' : 'Your saved books, bookmarks and reading progress are waiting.'}</p></Reveal>
+          <Reveal delay={0.12}><p className="lead">{signup ? 'Save books, keep your place in anything you read, and build a reading history.' : 'Your saved books, bookmarks and reading progress are waiting.'}</p></Reveal>
           <ul className="auth-ticks">
-            {['Free books from three catalogues', 'Read public-domain titles in the browser', 'Progress and bookmarks saved on this device'].map((t) => (
+            {['Free books from three catalogues', 'Read free public-domain titles online', 'Progress and bookmarks, always remembered'].map((t) => (
               <li key={t}><Check size={16} strokeWidth={2} /> {t}</li>
             ))}
           </ul>
